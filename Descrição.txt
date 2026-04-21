@@ -1,0 +1,8 @@
+Atividade:  -Sistema de tarefas-
+
+ PRATICA EM ->
+
+Collections
+Lambdas
+POO
+Stream
