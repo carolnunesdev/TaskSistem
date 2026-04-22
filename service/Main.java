@@ -1,30 +1,94 @@
 package service;
 
+import java.util.Scanner;
+
+import model.Tarefa;
+
 public class Main {
     public static void main(String[] args) {
         SistemaDeTarefas sistema = new SistemaDeTarefas();
+        Scanner sc = new Scanner(System.in);
 
-        // Exemplo de uso
-        sistema.addTarefa(new model.Tarefa(1, "Comprar leite", 2, false));
-        sistema.addTarefa(new model.Tarefa(2, "Pagar contas", 1, false));
-        sistema.addTarefa(new model.Tarefa(3, "Lavar o carro", 3, false));
+        System.out.println(" Controle de Tarefas - Bem-vindo! ");
 
-        System.out.println("Todas as tarefas:");
-        sistema.listarTarefas();
+        do {
+            System.out.println("\nEscolha uma opção:");
+            System.out.println("1. Adicionar Tarefa");
+            System.out.println("2. Listar Tarefas");
+            System.out.println("3. Listar Pendentes");
+            System.out.println("4. Marcar Concluída");
+            System.out.println("5. Remover Concluídas");
+            System.out.println("6. Contar Pendentes");
+            System.out.println("0. Sair");
 
-        System.out.println("\nTarefas pendentes:");
-        sistema.listarPendentes();
+            int opcao = sc.nextInt();
 
-        System.out.println("\nMarcando tarefa 2 como concluída...");
-        sistema.marcarConcluida(2);
+            switch (opcao) {
+                case 1:
+                    int id;
 
-        System.out.println("\nTarefas pendentes após marcar a tarefa 2 como concluída:");
-        sistema.listarPendentes();
+                    while (true) {
+                        System.out.println("Digite o ID:");
 
-        System.out.println("\nRemovendo tarefas concluídas...");
-        sistema.removerConcluidas();
+                        if (!sc.hasNextInt()) {
+                            System.out.println("Digite um número válido:");
+                            sc.next();
+                            continue;
+                        }
 
-        System.out.println("\nTodas as tarefas após remover as concluídas:");
-        sistema.listarTarefas();
+                        id = sc.nextInt();
+
+                        if (sistema.ids.contains(id)) {
+                            System.out.println("ID já existe! Tente outro.");
+                        } else {
+                            break;
+                        }
+                    }
+
+                    sc.nextLine(); // limpar buffer
+
+                    System.out.println("Digite a descrição:");
+                    String descricao = sc.nextLine();
+
+                    System.out.println("Prioridade (1 = alta, 2 = normal):");
+                    int prioridade = sc.nextInt();
+
+                    Tarefa t = new Tarefa(id, descricao, prioridade, false);
+                    sistema.addTarefa(t);
+
+                    break;
+                case 2:
+                    System.out.println("----- Tarefas -----");
+                    sistema.listarTarefas();
+                    System.out.println("-------------------");
+                    break;
+                case 3:
+                    System.out.println("----- Tarefas Pendentes -----");
+                    sistema.listarPendentes();
+                    System.out.println("-------------------");
+                    break;
+                case 4:
+                    System.out.println("Digite o ID da tarefa a marcar como concluída:");
+                    System.out.println("\n -> caso nescessário listar as tarefas para verificar os IDs ( opção 2 )");
+                    System.out.println("\n ID: ");
+                    sistema.marcarConcluida(sc.nextInt());
+                    System.out.println("Tarefa marcada como concluída!");
+
+                    break;
+                case 5:
+                    sistema.removerConcluidas();
+                    System.out.println("Tarefas concluídas removidas!");
+                    break;
+                case 6:
+                    sistema.contarPendentes();
+                    break;
+                case 0:
+                    System.out.println("Saindo...");
+                    return;
+                default:
+                    System.out.println("Opção inválida!");
+            }
+
+        } while (true);
     }
 }
